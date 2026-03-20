@@ -3,19 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trent — Solo Dev</title>
-    <meta name="description" content="Trent - Solo dev building things in NWA">
+    <title>Trent — Curtis Tech</title>
+    <meta name="description" content="Trent - Solo dev building things in NWA via Curtis Tech">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --card: #141414;
-            --border: #262626;
+            --bg: #09090b;
+            --surface: #18181b;
+            --card: #27272a;
+            --border: #3f3f46;
             --text: #fafafa;
-            --text-muted: #a3a3a3;
+            --text-muted: #a1a1aa;
             --accent: #22c55e;
+            --accent-dim: rgba(34, 197, 94, 0.12);
+            --red: #ef4444;
+            --orange: #f97316;
+            --yellow: #eab308;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --cyan: #06b6d4;
         }
 
         * {
@@ -25,82 +35,389 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 480px;
+            max-width: 900px;
             margin: 0 auto;
-            padding: 60px 20px;
-            text-align: center;
+            padding: 60px 24px 80px;
         }
 
-        .avatar {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            background: var(--card);
-            border: 3px solid var(--accent);
-            margin: 0 auto 16px;
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .brand-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            border-radius: 999px;
+            padding: 6px 16px 6px 10px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+        }
+
+        .brand-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border-radius: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 36px;
+            font-size: 12px;
         }
 
-        .name {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 4px;
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 12px;
         }
 
-        .bio {
+        .header h1 span {
+            color: var(--accent);
+        }
+
+        .header p {
             color: var(--text-muted);
-            font-size: 14px;
-            margin-bottom: 32px;
+            font-size: 16px;
+            max-width: 440px;
+            margin: 0 auto 28px;
         }
 
-        .links {
+        .social-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        /* Section label */
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Products grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
             display: flex;
             flex-direction: column;
             gap: 12px;
-        }
-
-        .link {
-            display: block;
-            padding: 16px 20px;
-            background: var(--card);
+            padding: 20px;
+            background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            color: var(--text);
+            border-radius: 16px;
             text-decoration: none;
-            font-weight: 500;
+            color: var(--text);
             transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
         }
 
-        .link:hover {
-            border-color: var(--accent);
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--card-accent, var(--accent));
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .product-card:hover {
+            border-color: var(--card-accent, var(--accent));
+            background: var(--card);
             transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: var(--card-accent-bg, var(--accent-dim));
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .product-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--card-accent-bg, var(--accent-dim));
+            color: var(--card-accent, var(--accent));
+            width: fit-content;
+        }
+
+        /* Featured (Curtis Tech) card */
+        .product-card.featured {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+            gap: 20px;
+            padding: 28px;
+            background: linear-gradient(135deg, var(--surface) 0%, #1c1c20 100%);
+        }
+
+        .product-card.featured .product-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .product-card.featured .product-info {
+            flex: 1;
+        }
+
+        .product-card.featured .product-name {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .product-card.featured .product-desc {
+            font-size: 14px;
+        }
+
+        .product-card.featured .product-tag {
+            margin-top: 10px;
+        }
+
+        .product-arrow {
+            font-size: 20px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover .product-arrow {
+            transform: translateX(4px);
+            color: var(--card-accent, var(--accent));
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 16px 60px;
+            }
+            .header h1 {
+                font-size: 30px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-card.featured {
+                flex-direction: column;
+                text-align: center;
+            }
+            .product-card.featured .product-tag {
+                margin: 10px auto 0;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="avatar">👨‍💻</div>
-        <div class="name">Trent</div>
-        <div class="bio">Solo dev building things. 📍 NWA</div>
-        
-        <div class="links">
-            <a href="https://tcby04.github.io/curtis-tech/" class="link" target="_blank">🔧 Curtis Tech</a>
-            <a href="https://tcby04.github.io/quote-genius/" class="link" target="_blank">⚡ Quote Genius</a>
-            <a href="https://tcby04.github.io/foodtruckiq/" class="link" target="_blank">🍕 FoodTruckIQ</a>
-            <a href="https://tcby04.github.io/pixel-squeeze/" class="link" target="_blank">🗜️ PixelSqueeze</a>
-            <a href="https://tcby04.github.io/linkpage/" class="link" target="_blank">🔗 Make Your Own LinkPage</a>
+        <!-- Header -->
+        <header class="header">
+            <div class="brand-row">
+                <div class="brand-icon">⚙️</div>
+                Curtis Tech
+            </div>
+            <h1>Built by <span>Trent</span></h1>
+            <p>Solo dev in NWA shipping tools that solve real problems — from food trucks to security audits.</p>
+            <div class="social-row">
+                <a href="https://github.com/Tcby04" class="social-btn" target="_blank">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://tcby04.github.io/curtis-tech/" class="social-btn" target="_blank">
+                    <span>⚙️</span> Curtis Tech
+                </a>
+            </div>
+        </header>
+
+        <!-- Products -->
+        <div class="section-label">All Products</div>
+
+        <div class="products-grid">
+            <!-- Featured: Curtis Tech -->
+            <a href="https://tcby04.github.io/curtis-tech/" class="product-card featured" target="_blank">
+                <div class="product-icon" style="background: rgba(34, 197, 94, 0.15);">⚙️</div>
+                <div class="product-info">
+                    <div class="product-name">Curtis Tech</div>
+                    <div class="product-desc">The mothership. All products, tools, and experiments under one roof.</div>
+                    <span class="product-tag" style="background: rgba(34, 197, 94, 0.12); color: #22c55e;">Featured</span>
+                </div>
+                <div class="product-arrow">→</div>
+            </a>
+
+            <!-- Quote Genius -->
+            <a href="https://tcby04.github.io/quote-genius/" class="product-card" target="_blank" style="--card-accent: #f97316; --card-accent-bg: rgba(249, 115, 22, 0.12);">
+                <div class="product-icon">💬</div>
+                <div class="product-name">Quote Genius</div>
+                <div class="product-desc">Generate professional quotes and proposals in seconds. Built for freelancers and small biz.</div>
+                <span class="product-tag" style="background: rgba(249, 115, 22, 0.12); color: #f97316;">Business</span>
+            </a>
+
+            <!-- MenuMaker -->
+            <a href="https://tcby04.github.io/menu-maker/" class="product-card" target="_blank" style="--card-accent: #22c55e; --card-accent-bg: rgba(34, 197, 94, 0.12);">
+                <div class="product-icon">🍽️</div>
+                <div class="product-name">MenuMaker</div>
+                <div class="product-desc">Create beautiful, printable menus for restaurants and food businesses in minutes.</div>
+                <span class="product-tag">Food & Restaurant</span>
+            </a>
+
+            <!-- InvoiceGenius -->
+            <a href="https://tcby04.github.io/invoice-genius/" class="product-card" target="_blank" style="--card-accent: #3b82f6; --card-accent-bg: rgba(59, 130, 246, 0.12);">
+                <div class="product-icon">🧾</div>
+                <div class="product-name">InvoiceGenius</div>
+                <div class="product-desc">Fast, clean invoices that get you paid. No signup, no friction.</div>
+                <span class="product-tag" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6;">Finance</span>
+            </a>
+
+            <!-- LeadPipe -->
+            <a href="https://tcby04.github.io/lead-pipe/" class="product-card" target="_blank" style="--card-accent: #a855f7; --card-accent-bg: rgba(168, 85, 247, 0.12);">
+                <div class="product-icon">📈</div>
+                <div class="product-name">LeadPipe</div>
+                <div class="product-desc">Turn cold outreach into warm leads. Find and qualify prospects automatically.</div>
+                <span class="product-tag" style="background: rgba(168, 85, 247, 0.12); color: #a855f7;">Sales</span>
+            </a>
+
+            <!-- BreachRadar -->
+            <a href="https://tcby04.github.io/breach-radar/" class="product-card" target="_blank" style="--card-accent: #ef4444; --card-accent-bg: rgba(239, 68, 68, 0.12);">
+                <div class="product-icon">🛡️</div>
+                <div class="product-name">BreachRadar</div>
+                <div class="product-desc">Monitor your accounts and domains for data breaches. Get alerts before it's too late.</div>
+                <span class="product-tag" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">Security</span>
+            </a>
+
+            <!-- FoodTruckIQ -->
+            <a href="https://tcby04.github.io/foodtruckiq/" class="product-card" target="_blank" style="--card-accent: #eab308; --card-accent-bg: rgba(234, 179, 8, 0.12);">
+                <div class="product-icon">🍕</div>
+                <div class="product-name">FoodTruckIQ</div>
+                <div class="product-desc">Smart tools for food truck owners. Location tracking, event finder, and POS built in.</div>
+                <span class="product-tag" style="background: rgba(234, 179, 8, 0.12); color: #eab308;">Food Truck</span>
+            </a>
+
+            <!-- LinkPage -->
+            <a href="https://tcby04.github.io/linkpage/" class="product-card" target="_blank" style="--card-accent: #06b6d4; --card-accent-bg: rgba(6, 182, 212, 0.12);">
+                <div class="product-icon">🔗</div>
+                <div class="product-name">LinkPage</div>
+                <div class="product-desc">Link-in-bio tool that actually looks good. One page, all your links, zero hassle.</div>
+                <span class="product-tag" style="background: rgba(6, 182, 212, 0.12); color: #06b6d4;">Bio Links</span>
+            </a>
+
+            <!-- PasswordTester -->
+            <a href="https://tcby04.github.io/password-tester/" class="product-card" target="_blank" style="--card-accent: #ec4899; --card-accent-bg: rgba(236, 72, 153, 0.12);">
+                <div class="product-icon">🔐</div>
+                <div class="product-name">PasswordTester</div>
+                <div class="product-desc">Test password strength in real-time. See how long it takes to crack yours.</div>
+                <span class="product-tag" style="background: rgba(236, 72, 153, 0.12); color: #ec4899;">Security</span>
+            </a>
+
+            <!-- PixelSqueeze -->
+            <a href="https://tcby04.github.io/pixel-squeeze/" class="product-card" target="_blank" style="--card-accent: #8b5cf6; --card-accent-bg: rgba(139, 92, 246, 0.12);">
+                <div class="product-icon">🗜️</div>
+                <div class="product-name">PixelSqueeze</div>
+                <div class="product-desc">Compress images without losing quality. Drag, drop, done.</div>
+                <span class="product-tag" style="background: rgba(139, 92, 246, 0.12); color: #8b5cf6;">Image Tools</span>
+            </a>
         </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Curtis Tech © 2025–<script>document.write(new Date().getFullYear())</script> ·
+            Built by <a href="https://github.com/Tcby04" target="_blank">Trent</a> in NWA
+        </footer>
     </div>
 </body>
 </html>
